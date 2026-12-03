@@ -2,11 +2,11 @@
 set_xmakever("2.8.2")
 
 -- includes
-includes("lib/commonlibf4")
+includes("extern/commonlibf4")
 
 -- set project
 set_project("DisableLevelUpHealing")
-set_version("1.0.2")
+set_version("1.0.3")
 set_license("GPL-3.0")
 
 -- set defaults
