@@ -1,5 +1,8 @@
 -- set minimum xmake version
-set_xmakever("2.8.2")
+set_xmakever("3.0.0")
+
+-- enable REX::INI before pulling in CommonLibF4
+set_config("commonlib_ini", true)
 
 -- includes
 includes("extern/commonlibf4")
@@ -20,25 +23,26 @@ set_policy("package.requires_lock", true)
 add_rules("mode.debug", "mode.releasedbg")
 add_rules("plugin.vsxmake.autoupdate")
 
--- add requires
-add_requires("cmake")
-add_requires("simpleini")
-add_requires("rsm-mmio")
-add_requires("spdlog")
-
 -- targets
-target("DisableLevelUpHealing")
+target("DisableLevelUpHealing", function()
+    set_kind("shared")
+    set_arch("x64")
+
     -- add dependencies to target
     add_deps("commonlibf4")
+	-- match CommonLibF4's runtime slot count (its xmake define is not public, so REL::ID would silently truncate to 1 slot)
+    add_defines("COMMONLIB_RUNTIMECOUNT=3")
 
-	-- add packages
-	add_packages("simpleini")
-
-    -- add commonlibf4 plugin
-    add_rules("commonlibf4.plugin", {
-        name = "DisableLevelUpHealing",
-        author = "ForestJ316"
-    })
+    before_build(function (target)
+        local major, minor, patch = (target:version() or ""):match("^(%d+)%.(%d+)%.(%d+)$")
+        if not major then
+            raise("Bad version - expected major.minor.patch, got %s", tostring(target:version()))
+        end
+        target:add("defines", 
+            "versionMajor = " .. major,
+            "versionMinor = " .. minor,
+            "versionPatch = " .. patch)
+    end)
 
     -- add src files
     add_files("src/**.cpp")
@@ -48,3 +52,4 @@ target("DisableLevelUpHealing")
 
 	-- add extra files
 	add_extrafiles(".clang-format")
+end)

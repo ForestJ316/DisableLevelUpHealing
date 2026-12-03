@@ -3,45 +3,37 @@
         version = "1.0"
     },
     ["windows|x64"] = {
-        ["cmake#31fecfc4"] = {
+        ["cmake#f56260b5"] = {
             repo = {
                 branch = "master",
-                commit = "8311a429f6a6de85e684ecdcd328d1877f4b5400",
-                url = "https://github.com/xmake-io/xmake-repo.git"
+                commit = "7585664069e8ee575968005a98a5f933154dc2eb",
+                url = "https://gitlab.com/tboox/xmake-repo.git"
             },
-            version = "3.22.3"
+            version = "4.3.4"
         },
-        ["ninja#31fecfc4"] = {
+        ["ninja#f56260b5"] = {
             repo = {
                 branch = "master",
-                commit = "8311a429f6a6de85e684ecdcd328d1877f4b5400",
-                url = "https://github.com/xmake-io/xmake-repo.git"
+                commit = "7585664069e8ee575968005a98a5f933154dc2eb",
+                url = "https://gitlab.com/tboox/xmake-repo.git"
             },
-            version = "1.11.0"
+            version = "v1.13.1"
         },
-        ["rsm-mmio#31fecfc4"] = {
+        ["simpleini v4.25#f56260b5"] = {
             repo = {
                 branch = "master",
-                commit = "8311a429f6a6de85e684ecdcd328d1877f4b5400",
+                commit = "7585664069e8ee575968005a98a5f933154dc2eb",
                 url = "https://github.com/xmake-io/xmake-repo.git"
             },
-            version = "2.0.0"
+            version = "v4.25"
         },
-        ["simpleini#31fecfc4"] = {
+        ["spdlog v1.16.0#09c8c173"] = {
             repo = {
                 branch = "master",
-                commit = "8311a429f6a6de85e684ecdcd328d1877f4b5400",
-                url = "https://github.com/xmake-io/xmake-repo.git"
+                commit = "7585664069e8ee575968005a98a5f933154dc2eb",
+                url = "https://gitlab.com/tboox/xmake-repo.git"
             },
-            version = "v4.22"
-        },
-        ["spdlog#9c36f0a9"] = {
-            repo = {
-                branch = "master",
-                commit = "8311a429f6a6de85e684ecdcd328d1877f4b5400",
-                url = "https://github.com/xmake-io/xmake-repo.git"
-            },
-            version = "v1.15.3"
+            version = "v1.16.0"
         }
     }
 }
