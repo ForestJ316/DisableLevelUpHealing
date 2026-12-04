@@ -7,10 +7,13 @@ class Hooks
 public:
 	static void Hook()
 	{
-		_UpdateLevelFinish = F4SE::GetTrampoline().write_call<5>(REL::ID(181041).address() + 0x8D, UpdateLevelFinish);
+		// NG (1.10.984) and AE (1.11.240) address and offset is the same
+		REL::Relocation targetHook { REL::ID{ 181041, 2233291, 2233291 }, REL::Offset{ 0x8D, 0x25B, 0x25B } };
+		_UpdateLevelFinish = REL::GetTrampoline().write_call<5>(targetHook.address(), UpdateLevelFinish);
+
 		_RestoreAV = REL::Relocation<std::uintptr_t>(RE::VTABLE::PlayerCharacter[7]).write_vfunc(0x08, RestoreAV);
 	}
-
+	
 private:
 	static inline bool bIsLevelUp = false;
 

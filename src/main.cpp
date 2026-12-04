@@ -1,64 +1,72 @@
 #include "Hooks.h"
 #include "Settings.h"
 
-namespace
+
+namespace {
+	constexpr auto kVersion = REL::Version{ versionMajor, versionMinor, versionPatch };
+}
+
+// Old-API plugin declaration (pre-NG runtime 1.10.163).
+F4SE_PLUGIN_QUERY(const F4SE::QueryInterface* a_f4se, F4SE::PluginInfo* a_info)
 {
-	void MessageHandler(F4SE::MessagingInterface::Message* a_msg)
-	{
-		switch (a_msg->type)
-		{
-			case F4SE::MessagingInterface::kGameDataReady:
-				Settings::ReadIniSettings();
-				break;
-			default:
-				break;
-		}
+	if (!a_f4se || !a_info) {
+		return false;
 	}
 
-	extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Query(const F4SE::QueryInterface* a_f4se, F4SE::PluginInfo* a_info)
-	{
-		a_info->infoVersion = F4SE::PluginInfo::kVersion;
-		a_info->name = Version::NAME.data();
-		a_info->version = Version::MAJOR;
-
-		if (a_f4se->IsEditor()) {
-			return false;
-		}
-
-		const auto ver = a_f4se->RuntimeVersion();
-		if (ver < F4SE::RUNTIME_1_10_163) {
-			return false;
-		}
-
-		return true;
+	if (a_f4se->RuntimeVersion() != REL::Version(F4SE::RUNTIME_1_10_163)) {
+		return false;
 	}
 
-	extern "C" DLLEXPORT bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadInterface * a_f4se)
+	a_info->infoVersion = F4SE::PluginInfo::kVersion;
+	a_info->name = "DisableLevelUpHealing";
+	a_info->version = kVersion.pack();
+
+	return true;
+}
+
+// New-API plugin declaration (Next-Gen runtimes, 1.10.980+).
+F4SE_PLUGIN_VERSION = []() noexcept {
+	F4SE::PluginVersionData v = {};
+
+	v.PluginVersion(kVersion);
+	v.PluginName("DisableLevelUpHealing");
+	v.AuthorName("ForestJ316");
+	v.UsesAddressLibrary(true);
+	v.UsesAddressLibraryNG(true);
+	v.UsesSigScanning(false);
+	v.HasNoStructUse(false);
+	//v.IsLayoutDependent(true);
+	//v.IsLayoutDependentNG(true);
+	// Leaving layout dependence unset makes F4SE enforce this bounded list.
+	v.CompatibleVersions({
+		F4SE::RUNTIME_1_10_984,
+		F4SE::RUNTIME_1_11_240
+	});
+
+	return v;
+}();
+
+void MessageHandler(F4SE::MessagingInterface::Message* a_msg)
+{
+	switch (a_msg->type)
 	{
-		F4SE::Init(a_f4se);
-		F4SE::AllocTrampoline(96);
+		case F4SE::MessagingInterface::kGameDataReady:
+			Settings::ReadIniSettings();
+			break;
+		default:
+			break;
+	}
+}
 
-		if (!F4SE::GetMessagingInterface()->RegisterListener(MessageHandler)) {
-			return false;
-		}
+F4SE_PLUGIN_LOAD(const F4SE::LoadInterface* a_f4se)
+{
+	F4SE::Init(a_f4se, { .log = false, .trampoline = true, .trampolineSize = 14 });
 
-		Hooks::Hook();
-
-		return true;
+	if (!F4SE::GetMessagingInterface()->RegisterListener(MessageHandler)) {
+		return false;
 	}
 
-	extern "C" DLLEXPORT constinit auto F4SEPlugin_Version = []() noexcept {
-		F4SE::PluginVersionData data{};
+	Hooks::Hook();
 
-		data.PluginName(Version::NAME.data());
-		data.PluginVersion(Version::MAJOR);
-		data.AuthorName("ForestJ316");
-		data.UsesAddressLibrary(true);
-		data.UsesSigScanning(false);
-		data.IsLayoutDependent(true);
-		data.HasNoStructUse(false);
-		data.CompatibleVersions({ F4SE::RUNTIME_1_10_163 });
-
-		return data;
-	}();
+	return true;
 }

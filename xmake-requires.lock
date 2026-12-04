@@ -1,0 +1,39 @@
+{
+    __meta__ = {
+        version = "1.0"
+    },
+    ["windows|x64"] = {
+        ["cmake#f56260b5"] = {
+            repo = {
+                branch = "master",
+                commit = "7585664069e8ee575968005a98a5f933154dc2eb",
+                url = "https://gitlab.com/tboox/xmake-repo.git"
+            },
+            version = "4.3.4"
+        },
+        ["ninja#f56260b5"] = {
+            repo = {
+                branch = "master",
+                commit = "7585664069e8ee575968005a98a5f933154dc2eb",
+                url = "https://gitlab.com/tboox/xmake-repo.git"
+            },
+            version = "v1.13.1"
+        },
+        ["simpleini v4.25#f56260b5"] = {
+            repo = {
+                branch = "master",
+                commit = "7585664069e8ee575968005a98a5f933154dc2eb",
+                url = "https://github.com/xmake-io/xmake-repo.git"
+            },
+            version = "v4.25"
+        },
+        ["spdlog v1.16.0#09c8c173"] = {
+            repo = {
+                branch = "master",
+                commit = "7585664069e8ee575968005a98a5f933154dc2eb",
+                url = "https://gitlab.com/tboox/xmake-repo.git"
+            },
+            version = "v1.16.0"
+        }
+    }
+}
