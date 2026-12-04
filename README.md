@@ -1,13 +1,15 @@
-### For Game Version 1.10.984
+### For Game Versions 1.10.163, 1.10.984 and 1.11.240
 ## Requirements
-* [XMake](https://xmake.io) [2.8.2+]
+* [XMake](https://xmake.io) [3.0.0+]
 * [Visual Studio Community 2022](https://visualstudio.microsoft.com/)
 * C++23 Compiler (MSVC or Clang-CL)
 
 ## Building
 ```
-git clone --recurse-submodules https://github.com/ForestJ316/DisableLevelUpHealing/tree/NGVersion
+git clone https://github.com/ForestJ316/DisableLevelUpHealing
 cd DisableLevelUpHealing
+
+git submodule update --init --recursive
 
 xmake build
 ```
